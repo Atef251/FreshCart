@@ -1,0 +1,130 @@
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh; /* فقط المساحة بين navbar و footer */
+  width: 100%;
+  background-color: transparent;
+}
+
+.preloader {
+  text-align: center;
+  max-width: 20em;
+  width: 100%;
+  color: var(--fg);
+}
+
+.preloader__text {
+  margin-top: 1em;
+  color: var(--fg);
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.cart {
+  display: block;
+  margin: 0 auto;
+  width: 8em;
+  height: 8em;
+}
+
+/* الرسومات */
+.cart__lines,
+.cart__top,
+.cart__wheel1,
+.cart__wheel2,
+.cart__wheelStroke {
+  animation: cartLines 2s ease-in-out infinite;
+}
+
+.cart__lines {
+  stroke: hsl(33, 90%, 55%);
+}
+
+.cart__top {
+  animation-name: cartTop;
+}
+
+.cart__wheel1 {
+  animation-name: cartWheel1;
+  transform: rotate(-0.25turn);
+  transform-origin: 43px 111px;
+}
+
+.cart__wheel2 {
+  animation-name: cartWheel2;
+  transform: rotate(0.25turn);
+  transform-origin: 102px 111px;
+}
+
+.cart__wheelStroke {
+  animation-name: cartWheelStroke;
+}
+
+.cart__track {
+  stroke: hsla(0, 0%, 10%, 0.1);
+  transition: stroke 0.3s;
+}
+
+/* Dark & Light Mode */
+@media (prefers-color-scheme: dark) {
+  .preloader {
+    color: #eee;
+  }
+
+  .cart__track {
+    stroke: hsla(0, 0%, 90%, 0.1);
+  }
+}
+
+/* Animations */
+@keyframes cartLines {
+  from,
+  to {
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes cartTop {
+  from {
+    stroke-dashoffset: -338;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 338;
+  }
+}
+
+@keyframes cartWheel1 {
+  from {
+    transform: rotate(-0.25turn);
+  }
+  to {
+    transform: rotate(2.75turn);
+  }
+}
+
+@keyframes cartWheel2 {
+  from {
+    transform: rotate(0.25turn);
+  }
+  to {
+    transform: rotate(3.25turn);
+  }
+}
+
+@keyframes cartWheelStroke {
+  from,
+  to {
+    stroke-dashoffset: 81.68;
+  }
+  50% {
+    stroke-dashoffset: 40.84;
+  }
+}
